@@ -368,5 +368,3 @@ src/
 3. **Bước 3:** Huấn luyện **MLP Baseline** để lấy mốc đối chứng nội bộ (`MAE`, `RMSE`, `R²`).
 4. **Bước 4:** Huấn luyện **GRU Sequence Regressor**, vẽ biểu đồ Loss hội tụ (Train vs Val) và đối chiếu đường dự báo thực tế theo giờ với đáp án thật, phục vụ báo cáo tổng kết cùng thành viên làm Cây & Xác suất.
 
----
-*Tài liệu lý thuyết và đặc tả kỹ thuật phục vụ giai đoạn triển khai Deep Learning From Scratch — Đồ án IT4930-KHDL.*

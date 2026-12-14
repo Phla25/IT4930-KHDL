@@ -237,4 +237,4 @@ Nhóm đề xuất lộ trình xây dựng và so sánh các lớp mô hình:
    - **$R^2$ Score (Coefficient of Determination):** Đo tỷ lệ phương sai mà mô hình giải thích được.
 
 ---
-*Báo cáo được hoàn thiện và lưu trữ tại [reports/exploratory_data_analysis_report.md](file:///D:/lessonsatuniversity/DataScience/IT4930-KHDL/reports/exploratory_data_analysis_report.md) phục vụ giai đoạn nghiệm thu Sprint 1 & chuẩn bị cho Sprint 2.*
+

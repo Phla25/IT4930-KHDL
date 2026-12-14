@@ -54,11 +54,12 @@ Báo cáo này tổng hợp kết quả phân tích khám phá dữ liệu (Expl
 - **Độ nhọn (Kurtosis):** $-1.294$ (phân phối dẹt hơn phân phối chuẩn Gauss, đặc trưng của phân phối đa đỉnh).
 
 #### Phát hiện quan trọng & Ý nghĩa rút ra:
-1. **Dạng phân phối song đỉnh (Bimodal Distribution):** Biểu đồ Histogram và đường ước lượng mật độ nhân (KDE) thể hiện rõ ràng 2 đỉnh:
-   - **Đỉnh thấp ($300 - 800$ xe/giờ):** Tương ứng với các khung giờ đêm khuya và rạng sáng ($0\text{h} - 4\text{h}$), khi phần lớn người dân đang ngủ và hoạt động vận tải hàng hóa ở mức tối thiểu.
-   - **Đỉnh cao ($3,500 - 5,500$ xe/giờ):** Tương ứng với toàn bộ các khung giờ ban ngày và các đợt cao điểm di chuyển của người dân đô thị.
+1. **Dạng phân phối tam đỉnh (Trimodal Distribution):** Biểu đồ Histogram và đường ước lượng mật độ nhân (KDE) thể hiện chính xác **3 đỉnh (3 modes)** rõ rệt:
+   - **Đỉnh 1 (Đêm khuya - $\approx 489$ xe/giờ):** Tương ứng với các khung giờ đêm khuya và rạng sáng ($0\text{h} - 4\text{h}$), khi phần lớn người dân đang ngủ và hoạt động vận tải hàng hóa ở mức tối thiểu.
+   - **Đỉnh 2 (Chuyển tiếp & Cuối tuần - $\approx 2,901$ xe/giờ):** Tương ứng với các khung giờ giao thời sáng sớm ($5\text{h} - 6\text{h}$), tối muộn ($20\text{h} - 22\text{h}$) của ngày thường và mức lưu thông ban ngày của Thứ Bảy, Chủ Nhật, Ngày Lễ.
+   - **Đỉnh 3 (Giờ làm việc & Cao điểm - $\approx 4,737$ xe/giờ):** Tương ứng với toàn bộ các khung giờ ban ngày chính thức và các đợt cao điểm di chuyển của ngày thường ($7\text{h} - 18\text{h}$).
 2. **Khoảng dữ liệu hợp lý:** Biểu đồ hộp (Boxplot) cho thấy toàn bộ dữ liệu nằm trọn vẹn trong khoảng $[1, 7280]$ xe/giờ. Không còn các điểm dị biệt âm hoặc $0$ vào giờ cao điểm, chứng minh quy trình làm sạch (SP1-T3) đã loại bỏ thành công lỗi cảm biến vật lý.
-3. **Hàm ý mô hình:** Vì phân phối không tuân theo phân phối chuẩn đơn đỉnh (*Normal Distribution*), các mô hình tuyến tính đơn giản giả định phần dư chuẩn (OLS) sẽ gặp khó khăn nếu không có các đặc trưng phân loại khung giờ mạnh.
+3. **Hàm ý mô hình:** Vì phân phối có tới 3 đỉnh phản ánh 3 trạng thái sinh hoạt khác nhau, các mô hình tuyến tính đơn giản sẽ gặp khó khăn lớn. Ngược lại, các mô hình cây quyết định (LightGBM/XGBoost) kết hợp đặc trưng phân tầng khung giờ (`time_phase`) sẽ học và phân loại cực kỳ chính xác.
 
 ---
 

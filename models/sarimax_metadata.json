@@ -1,0 +1,102 @@
+{
+  "task_id": "SP2-T1",
+  "author": "Quỳnh Anh",
+  "model_type": "SARIMAX",
+  "order": [
+    1,
+    0,
+    1
+  ],
+  "seasonal_order": [
+    1,
+    1,
+    1,
+    24
+  ],
+  "exog_columns": [
+    "is_weekend",
+    "wknd_sin_h_1",
+    "wknd_cos_h_1",
+    "wknd_sin_h_2",
+    "wknd_cos_h_2",
+    "wknd_sin_h_3",
+    "wknd_cos_h_3",
+    "sin_w_1",
+    "cos_w_1",
+    "is_holiday",
+    "hol_sin_h_1",
+    "hol_cos_h_1",
+    "temp_c",
+    "rain_1h",
+    "snow_1h",
+    "clouds_all",
+    "wind_speed_ms",
+    "fog_mm"
+  ],
+  "scaler_stats": {
+    "temp_c": {
+      "mean": 8.166364154299394,
+      "std": 12.423024758721647
+    },
+    "rain_1h": {
+      "mean": 0.038167233616808405,
+      "std": 0.5327995092853702
+    },
+    "snow_1h": {
+      "mean": 7.170251792562948e-05,
+      "std": 0.0034554860374436604
+    },
+    "clouds_all": {
+      "mean": 43.96790524892075,
+      "std": 38.907160082054254
+    },
+    "wind_speed_ms": {
+      "mean": 5.128532321716414,
+      "std": 2.973952038471011
+    },
+    "fog_mm": {
+      "mean": 5.333484520037797,
+      "std": 25.088566855048008
+    }
+  },
+  "split_info": {
+    "total_clean_rows": 40575,
+    "series_start": "2016-01-01 00:00:00",
+    "val_start": "2017-05-10 05:00:00",
+    "test_start": "2018-01-19 15:00:00",
+    "series_end": "2018-09-30 23:00:00",
+    "train_hours": 11885,
+    "val_hours": 6106,
+    "test_hours": 6105,
+    "test_observed_rows": 6087
+  },
+  "mstl_variance_shares_pct": {
+    "trend_var_pct": 1.383874875867147,
+    "daily_24h_var_pct": 78.9395562968317,
+    "weekly_168h_var_pct": 15.314053733800545,
+    "residual_var_pct": 3.0890726383020413
+  },
+  "aic": 260089.94419076364,
+  "bic": 260269.2255998983,
+  "fit_time_seconds": 1776.16,
+  "test_metrics": {
+    "one_step": {
+      "MAE": 230.78019369402733,
+      "RMSE": 350.5431006388683,
+      "MAPE": 12.730270796575219,
+      "R2": 0.9683945587917306
+    },
+    "full_horizon": {
+      "MAE": 357.84396355354653,
+      "RMSE": 506.02941960280344,
+      "MAPE": 17.587307963570048,
+      "R2": 0.9341386629419987
+    },
+    "rolling_24h": {
+      "MAE": 305.35729515903245,
+      "RMSE": 447.6860429962421,
+      "MAPE": 16.54660400123966,
+      "R2": 0.9484503026334254
+    }
+  }
+}

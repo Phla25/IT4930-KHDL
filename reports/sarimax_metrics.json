@@ -1,0 +1,81 @@
+{
+  "model": "SARIMAX(1, 0, 1)(1, 1, 1, 24)",
+  "test_period": "2018-01-19 15:00:00 -> 2018-09-30 23:00:00",
+  "test_observed_rows": 6087,
+  "metrics": {
+    "one_step": {
+      "MAE": 230.78019369402733,
+      "RMSE": 350.5431006388683,
+      "MAPE": 12.730270796575219,
+      "R2": 0.9683945587917306
+    },
+    "full_horizon": {
+      "MAE": 357.84396355354653,
+      "RMSE": 506.02941960280344,
+      "MAPE": 17.587307963570048,
+      "R2": 0.9341386629419987
+    },
+    "rolling_24h": {
+      "MAE": 305.35729515903245,
+      "RMSE": 447.6860429962421,
+      "MAPE": 16.54660400123966,
+      "R2": 0.9484503026334254
+    }
+  },
+  "segmented_test_metrics": [
+    {
+      "Phân nhóm": "day_type: Holiday",
+      "Số giờ": 119,
+      "1-step MAE": 377.3,
+      "1-step RMSE": 540.83,
+      "1-step MAPE (%)": 29.76,
+      "24h-ahead MAE": 833.52,
+      "24h-ahead MAPE (%)": 55.53
+    },
+    {
+      "Phân nhóm": "day_type: Weekday",
+      "Số giờ": 4202,
+      "1-step MAE": 205.45,
+      "1-step RMSE": 311.47,
+      "1-step MAPE (%)": 9.73,
+      "24h-ahead MAE": 257.69,
+      "24h-ahead MAPE (%)": 12.25
+    },
+    {
+      "Phân nhóm": "day_type: Weekend",
+      "Số giờ": 1766,
+      "1-step MAE": 281.18,
+      "1-step RMSE": 415.93,
+      "1-step MAPE (%)": 18.72,
+      "24h-ahead MAE": 383.19,
+      "24h-ahead MAPE (%)": 24.15
+    },
+    {
+      "Phân nhóm": "time_segment: Giờ bình thường (ban ngày)",
+      "Số giờ": 3876,
+      "1-step MAE": 243.22,
+      "1-step RMSE": 372.34,
+      "1-step MAPE (%)": 8.7,
+      "24h-ahead MAE": 335.02,
+      "24h-ahead MAPE (%)": 13.1
+    },
+    {
+      "Phân nhóm": "time_segment: Giờ cao điểm (7-8h, 16-17h)",
+      "Số giờ": 700,
+      "1-step MAE": 299.44,
+      "1-step RMSE": 430.55,
+      "1-step MAPE (%)": 5.3,
+      "24h-ahead MAE": 427.31,
+      "24h-ahead MAPE (%)": 7.83
+    },
+    {
+      "Phân nhóm": "time_segment: Đêm khuya (0-5h)",
+      "Số giờ": 1511,
+      "1-step MAE": 167.07,
+      "1-step RMSE": 231.34,
+      "1-step MAPE (%)": 26.52,
+      "24h-ahead MAE": 172.77,
+      "24h-ahead MAPE (%)": 29.44
+    }
+  ]
+}
